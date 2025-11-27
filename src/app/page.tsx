@@ -1,8 +1,11 @@
 "use client";
 
-import Panel from "@/ui/Background/Panel";
+// import Panel from "@/ui/Background/Panel";
 // import { GridScan } from "@/components/GridScan";
 import LiquidEther from "@/components/LiquidEther";
+import DecryptedText from "@/components/DecryptedText";
+import TextType from "@/components/TextType";
+import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
 import {
 	Cpu,
@@ -89,7 +92,26 @@ const FloatingIcon = ({
 
 export default function Home() {
 	const [showGrid, setShowGrid] = useState(true);
+	const [showLogo, setShowLogo] = useState(false);
 	const scanDuration = 3.0;
+
+	const handleTypingComplete = (sentence: string, index: number) => {
+		console.log("Typing complete!", sentence, index);
+		// Show logo immediately when typing completes
+		setShowLogo(true);
+	};
+
+	// Alternative: Show logo after typing animation duration
+	useEffect(() => {
+		// Calculate typing time: initialDelay + (text.length * typingSpeed)
+		const typingTime = 500 + "RECURSE".length * 100;
+		const logoTimer = setTimeout(() => {
+			console.log("Showing logo after typing time");
+			setShowLogo(true);
+		}, typingTime + 300);
+
+		return () => clearTimeout(logoTimer);
+	}, []);
 
 	useEffect(() => {
 		// Hide the grid after half the scan duration (when it reaches the front)
@@ -101,8 +123,8 @@ export default function Home() {
 	}, []);
 
 	return (
-		<main className="relative flex min-h-screen flex-col items-center justify-center text-white">
-			<Panel />
+		<main className="relative flex min-h-screen flex-col items-center justify-start pt-32 text-white">
+			{/* <Panel /> */}
 			{/* <div
 				className="absolute inset-0 pointer-events-none transition-opacity duration-1000"
 				style={{ opacity: showGrid ? 1 : 0 }}>
@@ -125,7 +147,7 @@ export default function Home() {
 				<LiquidEther
 					className=""
 					style={{ width: "100%", height: "100%" }}
-					colors={["#03ff60ff", "#10b981", "#059669"]}
+					colors={["#22c55e", "#10b981", "#059669"]}
 					mouseForce={20}
 					cursorSize={100}
 					autoDemo={true}
@@ -174,10 +196,52 @@ export default function Home() {
 			</div>
 
 			<div className="text-center relative z-10">
-				<h1 className="text-5xl font-bold">
-					Welcome to <span className="text-green-500">Recurse</span>
+				{/* Animated Logo */}
+				{showLogo && (
+					<div className="flex justify-center mb-6 animate-logo-bounce">
+						<Image
+							src="/logo_green_embedded.svg"
+							alt="Recurse Logo"
+							width={140}
+							height={133}
+							loading="eager"
+							className="drop-shadow-[0_0_25px_rgba(34,197,94,0.6)]"
+						/>
+					</div>
+				)}
+				<h1 className="text-7xl md:text-8xl font-bold mb-6">
+					<TextType
+						text="RECURSE"
+						as="div"
+						typingSpeed={100}
+						initialDelay={500}
+						pauseDuration={2000}
+						deletingSpeed={30}
+						loop={false}
+						showCursor={false}
+						hideCursorWhileTyping={false}
+						cursorCharacter="|"
+						cursorClassName=""
+						cursorBlinkDuration={0.5}
+						textColors={[]}
+						variableSpeed={undefined}
+						onSentenceComplete={handleTypingComplete}
+						startOnVisible={true}
+						reverseMode={false}
+						className="text-green-500 recurse-font"
+					/>
 				</h1>
-				<p className="mt-4 text-xl">The Coding Club of KMIT</p>
+				{/* <div className="text-xl md:text-2xl text-gray-300 tracking-wide">
+					<DecryptedText
+						text="The Coding Club of KMIT"
+						speed={200}
+						sequential={true}
+						revealDirection="right"
+						animateOn="both"
+						className="text-gray-300"
+						encryptedClassName="text-gray-500/50"
+					/>
+				</div> */}
 			</div>
 		</main>
 	);

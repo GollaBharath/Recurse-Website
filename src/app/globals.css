@@ -138,3 +138,43 @@
 .animate-float {
 	animation: float 20s ease-in-out infinite;
 }
+
+@keyframes logo-bounce {
+	0% {
+		transform: translateY(-200px) scale(0.5);
+		opacity: 0;
+	}
+	50% {
+		transform: translateY(10px) scale(1.1);
+		opacity: 1;
+	}
+	65% {
+		transform: translateY(-8px) scale(0.95);
+	}
+	80% {
+		transform: translateY(4px) scale(1.02);
+	}
+	90% {
+		transform: translateY(-2px) scale(0.98);
+	}
+	100% {
+		transform: translateY(0) scale(1);
+		opacity: 1;
+	}
+}
+
+.animate-logo-bounce {
+	animation: logo-bounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@font-face {
+	font-family: "Recurse";
+	src: url("/recurse-font/PublicPixel-rv0pA.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+}
+
+.recurse-font {
+	font-family: "Recurse", monospace;
+	letter-spacing: 0.1em;
+}
