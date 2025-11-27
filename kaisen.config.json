@@ -1,0 +1,8 @@
+{
+  "typescript": true,
+  "componentsPath": "src/components/ui",
+  "framework": "nextjs",
+  "aliasPrefix": "@",
+  "tailwind": true,
+  "registry": "https://raw.githubusercontent.com/MaruthiCharan2403/KaisenUI/main"
+}
